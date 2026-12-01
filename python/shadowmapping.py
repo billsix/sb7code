@@ -368,7 +368,7 @@ class ShadowmappingApp(application.Application):
             # each element types as `Object | ndarray`; slot 0 is
             # always the Object, but a list's element type can't say
             # so positionally.
-            obj.render()  # ty: ignore[unresolved-attribute]
+            obj.render()  # ty: ignore[missing-union-attribute]
 
         if from_light:
             GL.glDisable(GL.GL_POLYGON_OFFSET_FILL)
@@ -381,7 +381,7 @@ class ShadowmappingApp(application.Application):
         for obj, _ in self.objects:
             # Same [Object, matrix] pair layout as in _draw_scene —
             # slot 0 is always the Object.
-            obj.free()  # ty: ignore[unresolved-attribute]
+            obj.free()  # ty: ignore[missing-union-attribute]
         GL.glDeleteProgram(self.light_program)
         GL.glDeleteProgram(self.view_program)
         GL.glDeleteProgram(self.show_light_depth_program)
