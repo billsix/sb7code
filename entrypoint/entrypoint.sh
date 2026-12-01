@@ -12,8 +12,7 @@ source /venv/bin/activate
 cd /sb7code/python
 # Editable-install the shared `sb7` package so the demos import it (deps are
 # pre-installed in the image).
-uv pip install --no-deps --no-index --no-build-isolation -e . \
-    --python "$(which python)" >/dev/null
+pip install --quiet --no-deps --no-index --no-build-isolation -e . >/dev/null
 
 python - <<'PY'
 import importlib.util

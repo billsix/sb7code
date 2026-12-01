@@ -18,5 +18,4 @@ cmake --build /opt/sb7-build
 
 # Editable-install the shared `sb7` package (deps pre-installed in the image).
 ( cd /sb7code/python && \
-  uv pip install --no-deps --no-index --no-build-isolation -e . \
-      --python "$(which python)" )
+  pip install --quiet --no-deps --no-index --no-build-isolation -e . )
