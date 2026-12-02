@@ -1,10 +1,14 @@
 # Display-check the SuperBible 7e Python port against the C++
 
 **Status:** blocked
+
 **Priority:** 4
+
 **Difficulty:** 3
+
 **Blocked on:** a real display — the maintainer running each demo and the C++
 original side by side.
+
 **Recheck:** `make run DEMO=spinnycube` on a display shows a lit, spinning cube;
 this task closes when the rows below are confirmed (or a regression is filed in
 `tasks/reference/python-port/fidelity-audit.md`).
