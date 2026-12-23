@@ -209,8 +209,8 @@ def load(filename: str, tex: int = 0) -> int:
         tex: int = GL.glGenTextures(1)
     GL.glBindTexture(target, tex)
 
-    image_start: int = 64 + h.keypairbytes
-    image_data: bytes = data[image_start:]
+    # The image starts after the 64-byte header and the key/value pairs.
+    image_data: bytes = data[64 + h.keypairbytes :]
 
     miplevels: int = h.miplevels if h.miplevels != 0 else 1
 

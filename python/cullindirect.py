@@ -103,7 +103,6 @@ class CullindirectApp(application.Application):
         # CandidateDraw SSBO: built once, immutable.
         self.candidates_buf: int = GL.glGenBuffers(1)
         GL.glBindBuffer(GL.GL_SHADER_STORAGE_BUFFER, self.candidates_buf)
-        sub_count: int = self.object.get_sub_object_count()
         candidates: np.ndarray = np.zeros(
             CANDIDATE_COUNT,
             dtype=[
@@ -115,6 +114,7 @@ class CullindirectApp(application.Application):
                 ("pad1", np.uint32),
             ],
         )
+        sub_count: int = self.object.get_sub_object_count()
         for i in range(CANDIDATE_COUNT):
             first, count = self.object.get_sub_object_info(i % sub_count)
             candidates[i]["center"] = (0.0, 0.0, 0.0)
@@ -245,8 +245,7 @@ class CullindirectApp(application.Application):
             1.0,
             2000.0,
         )
-        vp: np.ndarray = proj @ view
-        transforms: np.ndarray = np.stack([view.T, proj.T, vp.T])
+        transforms: np.ndarray = np.stack([view.T, proj.T, (proj @ view).T])
         _upload_mapped(GL.GL_UNIFORM_BUFFER, transforms)
 
         # Cull pass.
