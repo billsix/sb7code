@@ -247,9 +247,11 @@ class CsflockingApp(application.Application):
         mvp: np.ndarray = proj @ view
         GL.glUniformMatrix4fv(self.u_mvp, 1, GL.GL_FALSE, mvp.T)
 
-        live_flock: int = self.num_workgroups * WORKGROUP_SIZE
         GL.glBindVertexArray(self.flock_render_vao[self.frame_index])
-        GL.glDrawArraysInstanced(GL.GL_TRIANGLE_STRIP, 0, 8, live_flock)
+        # One instance per live flock member.
+        GL.glDrawArraysInstanced(
+            GL.GL_TRIANGLE_STRIP, 0, 8, self.num_workgroups * WORKGROUP_SIZE
+        )
 
         self.frame_index ^= 1
 
@@ -260,9 +262,9 @@ class CsflockingApp(application.Application):
             "Workgroup size = %d, dispatched workgroups = %d"
             % (WORKGROUP_SIZE, self.num_workgroups)
         )
-        live_flock: int = self.num_workgroups * WORKGROUP_SIZE
         imgui.text(
-            "Live flock size: %d (max %d)" % (live_flock, MAX_FLOCK_SIZE)
+            "Live flock size: %d (max %d)"
+            % (self.num_workgroups * WORKGROUP_SIZE, MAX_FLOCK_SIZE)
         )
         _, self.num_workgroups = imgui.slider_int(
             "Workgroups", self.num_workgroups, 1, MAX_WORKGROUPS

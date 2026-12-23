@@ -117,8 +117,7 @@ class TesssubdivmodesApp(application.Application):
         black: list[float] = [0.0, 0.0, 0.0, 1.0]
         GL.glClearBufferfv(GL.GL_COLOR, 0, black)
 
-        prog: int = self.programs[self.program_index]
-        GL.glUseProgram(prog)
+        GL.glUseProgram(self.programs[self.program_index])
         GL.glUniform1f(self.tess_level_locs[self.program_index], 5.3)
         GL.glDrawArrays(GL.GL_PATCHES, 0, 4)
 

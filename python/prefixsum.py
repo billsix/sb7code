@@ -34,8 +34,7 @@ NUM_ELEMENTS: int = 2048
 
 
 def _make_input(seed: int = 0x13371337) -> np.ndarray:
-    rng: np.random.Generator = np.random.default_rng(seed)
-    return rng.random(NUM_ELEMENTS, dtype=np.float32)
+    return np.random.default_rng(seed).random(NUM_ELEMENTS, dtype=np.float32)
 
 
 # The upstream shader declares the SSBO arrays as sized
